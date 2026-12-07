@@ -245,6 +245,27 @@
         transform: rotate(var(--rotation, 0deg));
       }
 
+      .dial-arrows {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        pointer-events: none;
+      }
+
+      .dial-arrows path {
+        fill: none;
+        stroke: #d5e5e9;
+        stroke-width: 2.5px;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .dial-fine .dial-arrows path {
+        stroke-width: 1.75px;
+      }
+
       .dial-ring::before {
         position: absolute;
         top: 13px;
@@ -280,33 +301,31 @@
       }
 
       .turn-coarse {
-        top: calc(50% - 21px);
-        width: 42px;
-        height: 42px;
-        font-size: 1.3rem;
+        top: 18px;
+        width: 48px;
+        height: 96px;
       }
 
       .turn-fine {
-        top: calc(50% - 16px);
+        top: 6px;
+        height: 62px;
         width: 32px;
-        height: 32px;
-        font-size: 1rem;
       }
 
       .turn-left {
-        left: 12px;
+        left: -22px;
       }
 
       .turn-right {
-        right: 12px;
+        right: -22px;
       }
 
       .dial-fine .turn-left {
-        left: 5px;
+        left: -18px;
       }
 
       .dial-fine .turn-right {
-        right: 5px;
+        right: -18px;
       }
 
       .dial-value {
@@ -412,13 +431,19 @@
             <h2 id="coarse-title">Hrubé zaostrenie</h2>
             <p>Väčší posun stolčeka</p>
             <div class="dial dial-coarse" aria-label="Veľká zaostrovacia skrutka">
+              <svg class="dial-arrows" viewBox="0 0 218 218" aria-hidden="true">
+                <path d="M 197.4 20.6 A 125 125 0 0 1 234 109 M 228 103 L 234 109 L 240 103 M 20.6 20.6 A 125 125 0 0 0 -16 109 M -22 103 L -16 109 L -10 103"/>
+              </svg>
               <div class="dial-ring" id="coarse-ring" aria-hidden="true"></div>
-              <button class="turn turn-coarse turn-left" type="button" data-dial="coarse" data-direction="-1" aria-label="Hrubé zaostrenie doľava, stolček nižšie">↶</button>
-              <button class="turn turn-coarse turn-right" type="button" data-dial="coarse" data-direction="1" aria-label="Hrubé zaostrenie doprava, stolček vyššie">↷</button>
+              <button class="turn turn-coarse turn-left" type="button" data-dial="coarse" data-direction="-1" aria-label="Hrubé zaostrenie doľava, stolček nižšie"></button>
+              <button class="turn turn-coarse turn-right" type="button" data-dial="coarse" data-direction="1" aria-label="Hrubé zaostrenie doprava, stolček vyššie"></button>
               <div class="dial dial-fine" aria-label="Jemná zaostrovacia skrutka">
+                <svg class="dial-arrows" viewBox="0 0 108 108" aria-hidden="true">
+                  <path d="M 100.7 7.3 A 66 66 0 0 1 120 54 M 114 48 L 120 54 L 126 48 M 7.3 7.3 A 66 66 0 0 0 -12 54 M -18 48 L -12 54 L -6 48"/>
+                </svg>
                 <div class="dial-ring" id="fine-ring" aria-hidden="true"></div>
-                <button class="turn turn-fine turn-left" type="button" data-dial="fine" data-direction="-1" aria-label="Jemné zaostrenie doľava, stolček nižšie">↶</button>
-                <button class="turn turn-fine turn-right" type="button" data-dial="fine" data-direction="1" aria-label="Jemné zaostrenie doprava, stolček vyššie">↷</button>
+                <button class="turn turn-fine turn-left" type="button" data-dial="fine" data-direction="-1" aria-label="Jemné zaostrenie doľava, stolček nižšie"></button>
+                <button class="turn turn-fine turn-right" type="button" data-dial="fine" data-direction="1" aria-label="Jemné zaostrenie doprava, stolček vyššie"></button>
               </div>
               <output class="dial-value" id="focus-value" aria-label="Poloha stolčeka">0.00</output>
             </div>
