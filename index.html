@@ -205,13 +205,19 @@
         flex: 0 0 auto;
         place-items: center;
         margin: 16px 0 12px;
-        border: 1px solid #526775;
+        border: 2px solid #cbd2d6;
         border-radius: 50%;
-        background: radial-gradient(circle, #15222c 0 39%, #253642 40% 42%, #182630 43% 100%);
-        box-shadow:
-          inset 0 0 0 7px #1a2a35,
-          inset 0 0 0 9px #3d515d,
-          0 7px 18px rgb(0 0 0 / 30%);
+        background: #192630;
+        box-shadow: 0 7px 18px rgb(0 0 0 / 30%);
+      }
+
+      .dial::before {
+        position: absolute;
+        inset: 12px;
+        border: 1px solid #46525a;
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
       }
 
       .dial-coarse {
@@ -224,12 +230,11 @@
         width: 108px;
         height: 108px;
         margin: 0;
-        border-color: #70838e;
-        background: radial-gradient(circle, #22343e 0 47%, #354b57 48% 51%, #1b2b35 52% 100%);
-        box-shadow:
-          inset 0 0 0 4px #1d303a,
-          inset 0 0 0 6px #526772,
-          0 4px 10px rgb(0 0 0 / 34%);
+        box-shadow: 0 4px 10px rgb(0 0 0 / 34%);
+      }
+
+      .dial-fine::before {
+        inset: 6px;
       }
 
       .dial-ring {
@@ -267,19 +272,11 @@
         display: grid;
         place-items: center;
         padding: 0;
-        border: 1px solid #526773;
+        border: 0;
         border-radius: 50%;
-        background: #1a2a34;
+        background: transparent;
         color: #d5e5e9;
         cursor: pointer;
-        transition: background 130ms ease, color 130ms ease, transform 130ms ease;
-      }
-
-      .turn:hover {
-        transform: scale(1.08);
-        border-color: var(--accent);
-        background: #29434b;
-        color: #b5fff4;
       }
 
       .turn-coarse {
@@ -293,8 +290,6 @@
         top: calc(50% - 16px);
         width: 32px;
         height: 32px;
-        border-color: #667b86;
-        background: #273943;
         font-size: 1rem;
       }
 
